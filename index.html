@@ -499,6 +499,46 @@ a.por:hover .pim{box-shadow:0 0 0 3px var(--pc,var(--accent)),0 22px 40px -14px 
 .sr.sr-add{margin:-6px 0 12px}
 /* 능력치 바: 갤러리용 .gf 규칙과 겹쳐 흰색으로 나오던 문제 수정 */
 .gt>.gf{margin:0;border:0;border-radius:99px;overflow:visible;break-inside:auto;background:linear-gradient(90deg,color-mix(in srgb,var(--rc) 55%,var(--ac-text)),color-mix(in srgb,var(--rc) 80%,var(--ac-text)))}
+/* TRPG 보유 룰북 책장 */
+.bshelf{margin-top:18px;padding:22px 6px 0}
+.bsrow{display:flex;align-items:flex-end;gap:5px;height:312px;padding:0 4px;position:relative}
+.bsp{all:unset;box-sizing:border-box;cursor:pointer;position:relative;flex:none;width:var(--w);height:var(--h);border-radius:9px;background:linear-gradient(180deg,var(--t),var(--b));box-shadow:inset 0 3px 3px -1px rgba(255,255,255,.8),inset 0 -4px 4px -2px color-mix(in srgb,var(--b) 45%,#5d78ee),inset 5px 0 6px -4px color-mix(in srgb,var(--t) 50%,#8f9cf5),inset -5px 0 6px -4px color-mix(in srgb,var(--b) 50%,#8f9cf5);transition:transform .25s cubic-bezier(.2,.8,.2,1);display:flex;flex-direction:column;align-items:center;padding:24px 0 16px;color:#3f3a6b;overflow:hidden}
+.bsp b{writing-mode:vertical-rl;font-family:"Jua","Noto Sans KR",system-ui,sans-serif;font-size:19px;font-weight:400;line-height:1.2;white-space:normal;word-break:keep-all;overflow:hidden;max-height:calc(var(--h) - 40px);max-width:calc(var(--w) - 6px)}
+.bsp:hover,.bsp:focus-visible,.bsp[aria-expanded="true"]{transform:translateY(-14px)}
+.bsp:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.bsadd{all:unset;box-sizing:border-box;cursor:pointer;flex:none;width:44px;height:170px;border:1.5px dashed color-mix(in srgb,var(--accent) 60%,var(--line));border-radius:9px;display:grid;place-items:center;color:var(--muted);font-size:20px}
+.bsadd:hover{background:color-mix(in srgb,var(--accent) 12%,transparent)}
+.bsledge{height:12px;margin:0 -6px 18px;border-radius:6px;background:linear-gradient(180deg,color-mix(in srgb,var(--accent) 22%,var(--base1)),color-mix(in srgb,var(--accent) 38%,var(--base1)));box-shadow:0 10px 16px -8px color-mix(in srgb,var(--accent) 55%,transparent);position:relative}
+.bsledge::before{content:"";position:absolute;inset:0 0 auto;height:3px;border-radius:6px 6px 0 0;background:rgba(255,255,255,.6)}
+.bscv{display:block;aspect-ratio:3/4.2;border-radius:3px 8px 8px 3px;position:relative;overflow:hidden;box-shadow:-3px 0 0 rgba(0,0,0,.12) inset,0 10px 16px -8px rgba(40,30,90,.5),0 2px 4px rgba(40,30,90,.2)}
+.bscv::before{content:"";position:absolute;left:0;top:0;bottom:0;width:9px;background:linear-gradient(90deg,rgba(80,70,170,.22),rgba(255,255,255,.3) 60%,transparent);z-index:2}
+.bscv img{width:100%;height:100%;object-fit:cover;display:block}
+.bscv.gen{background:linear-gradient(180deg,var(--t),var(--b));color:#3f3a6b;padding:16px 12px 12px 20px;display:flex;flex-direction:column;justify-content:space-between}
+.bscv.gen b{font-family:"Jua","Noto Sans KR",sans-serif;font-size:15px;line-height:1.3;font-weight:400;overflow-wrap:anywhere;display:-webkit-box;-webkit-line-clamp:5;-webkit-box-orient:vertical;overflow:hidden}
+.bscv.gen span{font-size:10.5px;opacity:.85;letter-spacing:.08em}
+.bscv.gen::after{content:"";position:absolute;right:-24px;bottom:-24px;width:90px;height:90px;border-radius:50%;border:8px solid rgba(255,255,255,.4)}
+.bspop{position:fixed;z-index:60;width:min(440px,calc(100vw - 24px));background:var(--base1);border:1px solid var(--line);border-radius:20px;box-shadow:0 24px 50px -16px rgba(30,20,90,.55);padding:16px;display:grid;grid-template-columns:132px 1fr;gap:16px;opacity:0;transform:translateY(6px);pointer-events:none;transition:opacity .15s,transform .15s;max-height:calc(100vh - 24px);overflow:auto}
+.bspop.on{opacity:1;transform:none;pointer-events:auto}
+.bspop h3{font-size:17px;margin:2px 0 2px;line-height:1.3}
+.bspop .meta{color:var(--muted);font-size:13px;margin:2px 0 8px}
+.bsrp{display:inline-block;font-size:12px;padding:2px 11px;border-radius:999px;background:linear-gradient(90deg,var(--t),var(--b));color:#3f3a6b;font-weight:700}
+.bssc{margin:0;padding:0;list-style:none;border-top:1px solid var(--line)}
+.bssc li{display:flex;gap:10px;justify-content:space-between;align-items:baseline;padding:8px 0;border-bottom:1px solid var(--line);font-size:14px}
+.bssc li small{color:var(--muted);display:block;font-size:12px}
+.bssc .pp{flex:none;font-size:12px;padding:1px 10px;border-radius:999px;border:1px solid var(--line);color:var(--muted)}
+.be{display:grid;grid-template-columns:150px minmax(0,1fr);gap:20px}
+.be-drop{aspect-ratio:3/4.2;border:2px dashed var(--line);border-radius:10px;display:grid;place-items:center;text-align:center;color:var(--muted);font-size:12.5px;cursor:pointer;position:relative;overflow:hidden;padding:8px}
+.be-drop.on{border-color:var(--accent);background:color-mix(in srgb,var(--accent) 10%,transparent)}
+.be-drop img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.be-drop input{display:none}
+.be-clr{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.be-clr label{display:flex;align-items:center;gap:6px;font-size:12.5px;margin:0}
+.be-clr input[type=color]{width:42px;height:32px;padding:0;border:1px solid var(--line);border-radius:8px;background:none}
+.be-pv{width:22px;height:48px;border-radius:8px;box-shadow:inset 0 3px 3px -1px rgba(255,255,255,.8),inset 0 -3px 3px -2px rgba(93,120,238,.6)}
+.be-sws{display:flex;gap:6px;margin-top:8px}
+.be-sw{all:unset;box-sizing:border-box;width:22px;height:34px;border-radius:7px;cursor:pointer;border:1px solid var(--line)}
+.be-sw:hover{outline:2px solid var(--accent)}
+@media (max-width:700px){.be{grid-template-columns:1fr}.be-drop{max-width:150px}.bsrow{padding:0 2px}.bspop{grid-template-columns:100px 1fr;gap:12px}}
 /* 별 모양 포인터 (마우스 환경에서만) */
 :root{--c-default:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%23EEF3FF'/%3E%3Cstop offset='.5' stop-color='%23A9C3FB'/%3E%3Cstop offset='1' stop-color='%239A86E8'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpolygon points='16.00,6.50 18.70,13.28 25.99,13.76 20.37,18.42 22.17,25.49 16.00,21.60 9.83,25.49 11.63,18.42 6.01,13.76 13.30,13.28' fill='none' stroke='%232d3a85' stroke-opacity='.4' stroke-width='3.6' stroke-linejoin='round'/%3E%3Cpolygon points='16.00,6.50 18.70,13.28 25.99,13.76 20.37,18.42 22.17,25.49 16.00,21.60 9.83,25.49 11.63,18.42 6.01,13.76 13.30,13.28' fill='url(%23g)' stroke='%23fff' stroke-width='1.5' stroke-linejoin='round'/%3E%3C/svg%3E") 16 16,auto;--c-pointer:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%23EEF3FF'/%3E%3Cstop offset='.5' stop-color='%23A9C3FB'/%3E%3Cstop offset='1' stop-color='%239A86E8'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpolygon points='16.00,6.00 18.82,13.12 26.46,13.60 20.57,18.48 22.47,25.90 16.00,21.80 9.53,25.90 11.43,18.48 5.54,13.60 13.18,13.12' fill='none' stroke='%232d3a85' stroke-opacity='.4' stroke-width='3.6' stroke-linejoin='round'/%3E%3Cpolygon points='16.00,6.00 18.82,13.12 26.46,13.60 20.57,18.48 22.47,25.90 16.00,21.80 9.53,25.90 11.43,18.48 5.54,13.60 13.18,13.12' fill='url(%23g)' stroke='%23fff' stroke-width='1.5' stroke-linejoin='round'/%3E%3Cpath d='M26.5 1.2999999999999998L27.68 4.32L30.7 5.5L27.68 6.68L26.5 9.7L25.32 6.68L22.3 5.5L25.32 4.32Z' fill='%23fff' stroke='%237a6ad8' stroke-width='.9' stroke-linejoin='round'/%3E%3Cpath d='M5.5 23.5L6.34 25.66L8.5 26.5L6.34 27.34L5.5 29.5L4.66 27.34L2.5 26.5L4.66 25.66Z' fill='%23fff' stroke='%237a6ad8' stroke-width='.9' stroke-linejoin='round'/%3E%3C/svg%3E") 16 16,pointer;--c-text:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32'%3E%3Cpath d='M16 8V24' stroke='%23fff' stroke-width='5' stroke-linecap='round' stroke-opacity='.9'/%3E%3Cpath d='M16 8V24' stroke='%236384E0' stroke-width='2.2' stroke-linecap='round'/%3E%3Cpath d='M16 0.5999999999999996L17.23 3.77L20.4 5L17.23 6.23L16 9.4L14.77 6.23L11.6 5L14.77 3.77Z' fill='%23B4CDFF' stroke='%237a6ad8' stroke-width='.9' stroke-linejoin='round'/%3E%3Cpath d='M16 22.6L17.23 25.77L20.4 27L17.23 28.23L16 31.4L14.77 28.23L11.6 27L14.77 25.77Z' fill='%23C9B6FF' stroke='%237a6ad8' stroke-width='.9' stroke-linejoin='round'/%3E%3C/svg%3E") 16 16,text;--c-no:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%23F4F5F8'/%3E%3Cstop offset='1' stop-color='%239AA1B5'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpolygon points='16.00,6.50 18.70,13.28 25.99,13.76 20.37,18.42 22.17,25.49 16.00,21.60 9.83,25.49 11.63,18.42 6.01,13.76 13.30,13.28' fill='none' stroke='%232d3a85' stroke-opacity='.4' stroke-width='3.6' stroke-linejoin='round'/%3E%3Cpolygon points='16.00,6.50 18.70,13.28 25.99,13.76 20.37,18.42 22.17,25.49 16.00,21.60 9.83,25.49 11.63,18.42 6.01,13.76 13.30,13.28' fill='url(%23g)' stroke='%23fff' stroke-width='1.5' stroke-linejoin='round'/%3E%3Cpath d='M7 25L25 7' stroke='%23fff' stroke-width='5' stroke-linecap='round'/%3E%3Cpath d='M7 25L25 7' stroke='%23E5646E' stroke-width='2.4' stroke-linecap='round'/%3E%3C/svg%3E") 16 16,not-allowed}
 @media (hover:hover) and (pointer:fine){
@@ -508,6 +548,7 @@ input:not([type=checkbox]):not([type=radio]):not([type=color]):not([type=file]):
 button:disabled,input:disabled,textarea:disabled,select:disabled{cursor:var(--c-no)}
 }
 </style>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jua&display=swap">
 </head>
 <body>
 <div class="wrap">
@@ -1442,6 +1483,50 @@ const RULE_ALIAS={"insane":"인세인","취록플":"취록의 플로리아","취
 const nr=r=>{const s=String(r??"").replace(/\s+/g," ").trim();return RULE_ALIAS[s.toLowerCase()]||s};
 (()=>{const T=D.trpg;T.rules=[...new Set(L(T.rules).map(nr))];T.gm=[...new Set(L(T.gm).map(nr))];L(T.books).forEach(b=>{b.rule=nr(b.rule)});L(T.logs).forEach(g=>{g.rule=nr(g.rule)});if(T.colors){const c={};Object.keys(T.colors).forEach(k=>{c[nr(k)]=T.colors[k]});T.colors=c}})();
 let ts=(()=>{try{return sessionStorage.getItem("ts")}catch(_){return null}})()||"rules";
+const BS_PR=[["#b9aee8","#b7dcff"],["#f2b3df","#cfe0ff"],["#cdb6ff","#b3ecff"],["#a6e6cf","#c0e2ff"],["#ffc9a3","#ffdff0"],["#f8dc96","#d7f0ff"]];
+function bkMig(){const T=D.trpg,a=L(T.books);if(!a.length||a.every(b=>Array.isArray(b.scs)))return;
+  const out=[],ix={};a.forEach(r=>{if(Array.isArray(r.scs)){out.push(r);return}
+    const k=(r.rule||"")+"\u0001"+(r.title||"");let b=ix[k];
+    if(!b){b=ix[k]={rule:r.rule||"",title:r.title||"",author:"",img:"",c1:"",c2:"",scs:[]};out.push(b)}
+    if(r.sc)b.scs.push({n:r.sc,pp:r.pp||"",a:r.author||""});else if(r.author&&!b.author)b.author=r.author});
+  T.books=out}
+bkMig();
+const bsRules=()=>[...new Set(L(D.trpg.books).map(b=>b.rule))];
+const bsVars=b=>{const d=BS_PR[Math.max(0,bsRules().indexOf(b.rule))%BS_PR.length];return `--t:${b.c1||d[0]};--b:${b.c2||d[1]}`};
+const bsCover=b=>b.img?`<span class="bscv"><img src="${esc(b.img)}" alt="${esc(b.title)} 표지"></span>`:`<span class="bscv gen" style="${bsVars(b)}"><span>${esc(b.rule)}</span><b>${esc(b.title)}</b></span>`;
+const bsHash=s=>{let x=0;for(const c of String(s))x=(x*31+c.charCodeAt(0))>>>0;return x};
+let bsPopT=0,bsPin=null,bsEl=null;
+function bsPop(){if(!bsEl){bsEl=document.createElement("div");bsEl.className="bspop";bsEl.id="bspop";document.body.append(bsEl)}return bsEl}
+function bsHide(d){clearTimeout(bsPopT);const f=()=>{if(bsPin)return;if(bsEl)bsEl.classList.remove("on");document.querySelectorAll(".bsp[aria-expanded=true]").forEach(x=>x.setAttribute("aria-expanded","false"))};if(d===0){bsPin=null;f()}else bsPopT=setTimeout(f,d||220)}
+function bsShow(el){clearTimeout(bsPopT);const i=+el.dataset.i,b=L(D.trpg.books)[i];if(!b)return;const pop=bsPop();
+  pop.style.cssText=bsVars(b);
+  pop.innerHTML=`<div>${bsCover(b)}</div><div><span class="bsrp">${esc(b.rule)}</span><h3>${esc(b.title)}</h3><p class="meta">${b.author?`저자 ${esc(b.author)} · `:""}수록 시나리오 ${L(b.scs).length}편</p>${L(b.scs).length?`<ul class="bssc">${L(b.scs).map(s=>`<li><span>${esc(s.n)}${s.a?`<small>${esc(s.a)}</small>`:""}</span>${s.pp?`<span class="pp">${esc(s.pp)}</span>`:""}</li>`).join("")}</ul>`:`<p class="meta">수록 시나리오가 없는 책이에요.</p>`}${canEdit&&!editing?`<p style="margin:10px 0 0"><button class="btn" type="button" data-bedit="${i}">✎ 편집</button></p>`:""}</div>`;
+  document.querySelectorAll(".bsp[aria-expanded=true]").forEach(x=>x.setAttribute("aria-expanded","false"));el.setAttribute("aria-expanded","true");
+  pop.classList.add("on");
+  const r=el.getBoundingClientRect(),pw=pop.offsetWidth,ph=pop.offsetHeight;
+  const x=Math.min(Math.max(12,r.left+r.width/2-pw/2),innerWidth-pw-12);let y=r.top-ph-18;
+  if(y<12){y=r.bottom+12;if(y+ph>innerHeight-12)y=Math.max(12,innerHeight-ph-12)}
+  pop.style.left=x+"px";pop.style.top=y+"px"}
+function drawShelf(el){
+  const T=D.trpg,bs=L(T.books);
+  const head=`<h2>보유 룰북 · ${bs.length}권</h2>${canEdit?`<p><button class="btn" id="bsnew" type="button">＋ 책 추가</button> <button class="btn et" data-t="rcol" type="button">룰 색상</button></p>`:""}`;
+  if(!bs.length){el.innerHTML=head+`<p class="sub">등록된 룰북이 없어요.</p>`;const n=$("bsnew");if(n)n.onclick=()=>{editing={trpg:"book",bi:-1};render()};return}
+  const W=Math.max(200,(el.clientWidth||900)-24);
+  const items=bsRules().flatMap(r=>bs.map((b,i)=>[b,i]).filter(x=>x[0].rule===r)).map(([b,i])=>{const h=bsHash(b.title),H=292,u=[...String(b.title)].reduce((s,c)=>s+(/[ᄀ-ᇿ㄰-㆏가-힯぀-ヿ一-鿿]/.test(c)?1:(c===" "?.4:.62)),0)*20.5;return {i,b,w:u<=H-40?46:72,h:H}});
+  if(canEdit)items.push({add:1,w:44});
+  const rows=[[]];let used=0;items.forEach(it=>{if(used+it.w>W&&rows[rows.length-1].length){rows.push([]);used=0}rows[rows.length-1].push(it);used+=it.w+5});
+  el.innerHTML=head+`<p class="sub" style="margin:4px 0 0">책등에 마우스를 올리면 표지와 정보가 보여요. 폰에서는 책등을 눌러 보세요.</p><div class="bshelf" id="bshelf" data-w="${el.clientWidth}">`+rows.map(r=>`<div class="bsrow">${r.map(it=>it.add?`<button class="bsadd" type="button" data-bnew aria-label="책 추가">＋</button>`:`<button class="bsp" type="button" data-i="${it.i}" aria-expanded="false" aria-label="${esc(it.b.title)}" style="${bsVars(it.b)};--w:${it.w}px;--h:${it.h}px"><b>${esc(it.b.title)}</b></button>`).join("")}</div><div class="bsledge"></div>`).join("")+`</div>`;
+  const n=$("bsnew");if(n)n.onclick=()=>{editing={trpg:"book",bi:-1};render()}}
+document.addEventListener("pointerover",e=>{if(e.pointerType==="touch")return;const s=e.target.closest&&e.target.closest(".bsp");if(s&&!bsPin)bsShow(s);else if(e.target.closest&&e.target.closest("#bspop"))clearTimeout(bsPopT)});
+document.addEventListener("pointerout",e=>{if(e.pointerType==="touch")return;const f=e.target.closest&&(e.target.closest(".bsp")||e.target.closest("#bspop"));const rt=e.relatedTarget;if(f&&!(rt&&rt.closest&&(rt.closest(".bsp")||rt.closest("#bspop"))))bsHide()});
+document.addEventListener("focusin",e=>{const s=e.target.closest&&e.target.closest(".bsp");if(s)bsShow(s)});
+document.addEventListener("click",e=>{const t=e.target;if(!t.closest)return;
+  const ed=t.closest("[data-bedit]");if(ed){if(!canEdit||editing)return;const i=+ed.dataset.bedit;bsHide(0);editing={trpg:"book",bi:i};render();return}
+  if(t.closest("[data-bnew]")){if(!canEdit||editing)return;editing={trpg:"book",bi:-1};render();return}
+  const s=t.closest(".bsp");if(s){if(bsPin===s){bsHide(0)}else{bsPin=s;bsShow(s)}return}
+  if(!t.closest("#bspop")&&bsPin)bsHide(0)});
+document.addEventListener("keydown",e=>{if(e.key==="Escape")bsHide(0)});
+{let _bw=0,_bt=0;addEventListener("resize",()=>{clearTimeout(_bt);_bt=setTimeout(()=>{const h=$("bshelf"),p=$("tp");if(!h||!p||editing||p.clientWidth===_bw)return;_bw=p.clientWidth;drawTpane()},150)})}
 const TTABS=[["info","기본 정보"],["books","보유 룰북"],["logs","플레이 기록"]];
 if(!TTABS.some(t=>t[0]===ts))ts="info";
 const PAL=["#7f8df2","#b58cf0","#f08cb8","#4fb8cf","#eda84e","#5fc496","#e07a7a"];
@@ -1484,6 +1569,7 @@ function drawOrdPane(el){
     ordMode=false;ordSnap=null;if(same){drawTpane();toast("순서가 바뀌지 않았어요.");return}
     commit("trpg")}}
 function drawTpane(){
+  bkMig();bsHide(0);
   const T=D.trpg,P=T.prefs||{},el=$("tp");
   const eb=t=>canEdit?`<button class="btn et" data-t="${t}" style="float:right;margin:-4px 0 0 8px">✎ 편집</button>`:"";
   const kv=a=>L(a).length?`<div class="kv">${L(a).map(([k,v])=>`<span>${esc(k)}</span><div>${esc(v)}</div>`).join("")}</div>`:`<p class="sub">등록된 항목이 없어요.</p>`;
@@ -1491,8 +1577,7 @@ function drawTpane(){
   if(ts==="info")el.innerHTML=`<div class="g2"><section class="card">${eb("intro")}<h2>보유 룰 · ${L(T.rules).length}</h2><div class="tags">${pills(T.rules)}</div></section><section class="card">${eb("intro")}<h2>GM 가능 · ${L(T.gm).length}</h2><div class="tags">${pills(T.gm)}</div></section></div>
     <div class="g2"><section class="card">${eb("prefs")}<h2>마스터링 시 성향</h2>${kv(P.master)}</section><section class="card"><h2>플레이 시 성향</h2>${kv(P.play)}</section></div>
     <section class="card">${eb("prefs")}<h2>호불호</h2>${kv([["기피 / 불호",P.avoid],["비고",P.like]].filter(x=>x[1]))}</section>`;
-  else if(ts==="books")el.innerHTML=`<section class="card">${eb("books")}<h2>보유 룰북 · ${L(T.books).length}</h2><div class="tbl"><table><tr><th>룰</th><th>도서명</th><th>수록 시나리오</th><th>인원</th><th>저자</th></tr>
-      ${L(T.books).map(b=>`<tr><td>${rpill(b.rule)}</td><td>${esc(b.title)}</td><td>${esc(b.sc)}</td><td>${esc(b.pp)}</td><td>${esc(b.author)}</td></tr>`).join("")}</table></div></section>`;
+  else if(ts==="books")drawShelf(el);
   else{
     if(ordMode&&canEdit){drawOrdPane(el);return}
     const rules=["전체",...new Set(T.logs.map(g=>g.rule).filter(Boolean))];
@@ -1543,19 +1628,35 @@ function renderTrpgForm(){
     $("t-am").onclick=()=>$("t-m").insertAdjacentHTML("beforeend",kvRow("",""));
     $("t-ap").onclick=()=>$("t-p").insertAdjacentHTML("beforeend",kvRow("",""));
     $("t-ok").onclick=()=>{T.prefs={...P,master:rd("t-m"),play:rd("t-p"),avoid:$("t-avoid").value.trim(),like:$("t-like").value.trim()};commit("trpg")};
-  }else{
-    const bk=b=>`<div class="bk"><label class="bc"><span class="bl">룰</span><input class="b1" value="${esc(b.rule)}" placeholder="룰"></label><label class="bc"><span class="bl">도서명</span><input class="b2" value="${esc(b.title)}" placeholder="도서명"></label><label class="bc"><span class="bl">수록 시나리오</span><input class="b3" value="${esc(b.sc)}" placeholder="수록 시나리오"></label><label class="bc"><span class="bl">인원</span><input class="b4" value="${esc(b.pp)}" placeholder="인원"></label><label class="bc"><span class="bl">저자</span><input class="b5" value="${esc(b.author)}" placeholder="저자"></label><button class="x" type="button" aria-label="삭제">×</button></div>`;
-    const all=[...new Set([...L(T.rules),...L(T.gm),...L(T.books).map(b=>b.rule),...T.logs.map(g=>g.rule)].filter(Boolean))];
-    view.innerHTML=`<section class="card"><h2>룰북 · 룰 색상 편집</h2><label style="margin-bottom:8px">룰 색상 (보유 룰, 룰북, 기록에 같은 색으로 표시돼요)</label>
-      <div class="rcs">${all.map(r=>`<label class="rc"><input type="color" data-r="${esc(r)}" value="${ruleColor(r)}"><span>${esc(r)}</span></label>`).join("")}</div>
-      <label style="margin:18px 0 8px">보유 룰북</label><div class="bk bh"><span>룰</span><span>도서명</span><span>수록 시나리오</span><span>인원</span><span>저자</span><span></span></div><div id="t-b">${L(T.books).map(bk).join("")}</div><button class="btn" type="button" id="t-ab">＋ 룰북 추가</button>${act}</section>`;
+  }else if(k==="book"){
+    const bi=editing.bi,isNew=bi<0,b0=isNew?{rule:"",title:"",author:"",img:"",c1:"",c2:"",scs:[]}:JSON.parse(JSON.stringify(L(T.books)[bi]||{}));
+    let img=b0.img||"",cc1=b0.c1||"",cc2=b0.c2||"";
+    const rl=allRules(),scRow=s=>`<div class="row" style="grid-template-columns:1fr 84px 1fr 36px"><input class="sn" value="${esc(s.n)}" placeholder="시나리오 이름"><input class="sp2" value="${esc(s.pp)}" placeholder="인원"><input class="sa" value="${esc(s.a)}" placeholder="저자"><button class="x" type="button" aria-label="삭제">×</button></div>`;
+    view.innerHTML=`<section class="card"><h2>${isNew?"룰북 추가":"룰북 편집"}</h2><div class="be"><div><label class="be-drop" id="be-dp"></label><button class="btn" type="button" id="be-rmi" style="margin-top:8px;width:100%">표지 삭제</button></div>
+      <div><div class="f" style="grid-template-columns:1fr"><label>룰<input id="be-r" list="be-rl" value="${esc(b0.rule)}" placeholder="예: CoC"><datalist id="be-rl">${rl.map(r=>`<option value="${esc(r)}">`).join("")}</datalist></label><label>도서명<input id="be-t" value="${esc(b0.title)}" placeholder="예: 크툴루의 부름 수호자 룰북"></label><label>저자 (선택)<input id="be-a" value="${esc(b0.author)}"></label></div>
+      <label style="margin:14px 0 6px">책등 · 표지 색 (그라데이션)</label><div class="be-clr"><span class="be-pv" id="be-pv"></span><label>위<input type="color" id="be-c1"></label><label>아래<input type="color" id="be-c2"></label><button class="btn" type="button" id="be-crs">룰 기본색</button></div><div class="be-sws" id="be-sws">${BS_PR.map((p,j)=>`<button type="button" class="be-sw" data-k="${j}" aria-label="추천 색 ${j+1}" style="background:linear-gradient(180deg,${p[0]},${p[1]})"></button>`).join("")}</div>
+      <label style="margin:16px 0 6px">수록 시나리오</label><div id="be-s">${L(b0.scs).map(scRow).join("")}</div><button class="btn" type="button" id="be-as">＋ 시나리오 추가</button></div></div>
+      <div class="actions"><button class="btn pri" id="t-ok">저장</button><button class="btn" id="t-no">취소</button>${isNew?"":`<button class="btn" id="be-del" type="button" style="margin-left:auto">삭제</button>`}</div></section>`;
+    const dflt=()=>{const r=$("be-r").value.trim(),rs=[...new Set([...bsRules(),r].filter(Boolean))];return BS_PR[Math.max(0,rs.indexOf(r))%BS_PR.length]};
+    const paint=()=>{const d=dflt(),a=cc1||d[0],z=cc2||d[1];$("be-c1").value=a;$("be-c2").value=z;$("be-pv").style.background=`linear-gradient(180deg,${a},${z})`};
+    const drawImg=()=>{const dp=$("be-dp");dp.innerHTML=(img?`<img src="${esc(img)}" alt="">`:`<span>표지 이미지<br>끌어다 놓거나<br>눌러서 올리기</span>`)+`<input type="file" accept="image/*" id="be-f">`;$("be-rmi").hidden=!img;$("be-f").onchange=e=>setImg(e.target.files[0])};
+    const setImg=async f=>{if(!f||!/^image\//.test(f.type))return;try{img=await toData(f,700);drawImg()}catch(_){toast("이미지를 읽지 못했어요.")}};
+    const dp=$("be-dp");["dragenter","dragover"].forEach(ev=>dp.addEventListener(ev,e=>{e.preventDefault();dp.classList.add("on")}));["dragleave","drop"].forEach(ev=>dp.addEventListener(ev,e=>{e.preventDefault();dp.classList.remove("on")}));dp.addEventListener("drop",e=>setImg(e.dataTransfer.files[0]));
+    $("be-rmi").onclick=()=>{img="";drawImg()};drawImg();
+    $("be-r").oninput=paint;$("be-c1").oninput=e=>{cc1=e.target.value;paint()};$("be-c2").oninput=e=>{cc2=e.target.value;paint()};
+    $("be-crs").onclick=()=>{cc1=cc2="";paint()};$("be-sws").onclick=e=>{const s=e.target.closest(".be-sw");if(s){cc1=BS_PR[+s.dataset.k][0];cc2=BS_PR[+s.dataset.k][1];paint()}};paint();
+    $("be-as").onclick=()=>$("be-s").insertAdjacentHTML("beforeend",scRow({n:"",pp:"",a:""}));
     view.onclick=rm;
-    $("t-ab").onclick=()=>$("t-b").insertAdjacentHTML("beforeend",bk({rule:"",title:"",sc:"",pp:"",author:""}));
-    $("t-ok").onclick=()=>{
-      const col={...(T.colors||{})};document.querySelectorAll("input[data-r]").forEach(i=>{col[i.dataset.r]=i.value});
-      T.colors=col;
-      T.books=[...document.querySelectorAll("#t-b .bk")].map(r=>({rule:nr(r.querySelector(".b1").value),title:r.querySelector(".b2").value.trim(),sc:r.querySelector(".b3").value.trim(),pp:r.querySelector(".b4").value.trim(),author:r.querySelector(".b5").value.trim()})).filter(b=>b.rule||b.title||b.sc);
-      commit("trpg")};
+    $("t-ok").onclick=()=>{const title=$("be-t").value.trim(),rule=nr($("be-r").value);if(!title&&!rule){toast("도서명을 입력해 주세요.");return}
+      const nb={rule,title,author:$("be-a").value.trim(),img,c1:cc1,c2:cc2,scs:[...document.querySelectorAll("#be-s .row")].map(r=>({n:r.querySelector(".sn").value.trim(),pp:r.querySelector(".sp2").value.trim(),a:r.querySelector(".sa").value.trim()})).filter(s=>s.n)};
+      const a=L(T.books).slice();if(isNew)a.push(nb);else a[bi]=nb;T.books=a;commit("trpg")};
+    const dl=$("be-del");if(dl)dl.onclick=()=>{if(dl.dataset.arm!=="1"){dl.dataset.arm="1";dl.textContent="정말 삭제할까요?";setTimeout(()=>{if(dl.isConnected){dl.dataset.arm="";dl.textContent="삭제"}},4000);return}
+      T.books=L(T.books).filter((_,j)=>j!==bi);commit("trpg")};
+  }else{
+    const all=[...new Set([...L(T.rules),...L(T.gm),...L(T.books).map(b=>b.rule),...T.logs.map(g=>g.rule)].filter(Boolean))];
+    view.innerHTML=`<section class="card"><h2>룰 색상 편집</h2><label style="margin-bottom:8px">룰 색상 (보유 룰, 플레이 기록 등에 같은 색으로 표시돼요)</label>
+      <div class="rcs">${all.map(r=>`<label class="rc"><input type="color" data-r="${esc(r)}" value="${ruleColor(r)}"><span>${esc(r)}</span></label>`).join("")}</div>${act}</section>`;
+    $("t-ok").onclick=()=>{const col={...(T.colors||{})};document.querySelectorAll("input[data-r]").forEach(i=>{col[i.dataset.r]=i.value});T.colors=col;commit("trpg")};
   }
   $("t-no").onclick=()=>{editing=null;render()};
 }
@@ -2003,8 +2104,9 @@ function bgAdminBind(){const c=document.querySelector(".bgm-adm");if(!c)return;
     const inp=w.querySelector("input"),go=()=>{t.t=inp.value.trim()||t.t;commit("admin")};w.querySelector("button").onclick=go;inp.onkeydown=e=>{if(e.key==="Enter")go()};inp.focus()})}
 setTimeout(bgAuto,200);
 
-let _wasGal=false,_wasChars=false,_galY=0;
+let _wasGal=false,_wasChars=false,_galY=0,_wasRel=false,_wasRD=false,_relY=0;
 function render(){
+  bsHide(0);
   if(ordMode){if(ordSnap)D.trpg.logs=ordSnap;ordMode=false;ordSnap=null}
   admBar();pubBarUpdate();
   const r=route();
@@ -2012,6 +2114,10 @@ function render(){
   if(_wasGal)_galY=window.scrollY||document.documentElement.scrollTop||0;
   const _restore=_g&&_wasChars&&_galY>0;
   _wasChars=r.p==="chars"&&!_g;_wasGal=_g;
+  const _rl=!editing&&r.p==="chars"&&!r.rd&&!!r.rel;
+  if(_wasRel)_relY=window.scrollY||document.documentElement.scrollTop||0;
+  const _restoreR=_rl&&_wasRD&&_relY>0;
+  _wasRD=r.p==="chars"&&!!r.rd&&!editing;_wasRel=_rl;
   topBtn(r.p);
   bgUI();
   $("brand").textContent=D.site.title;
@@ -2036,7 +2142,7 @@ function render(){
   else if(r.p==="chars"&&!r.c)renderGallery();
   else if(r.c)renderChar(r.c);
   else view.innerHTML=`<div class="empty">아직 등록된 캐릭터가 없어요.</div>`;
-  if(_restore){const y=_galY,go=()=>scrollTo({top:y,left:0,behavior:"instant"});go();requestAnimationFrame(go);setTimeout(go,150)}
+  if(_restore||_restoreR){const y=_restore?_galY:_relY,go=()=>scrollTo({top:y,left:0,behavior:"instant"});go();requestAnimationFrame(go);setTimeout(go,150)}
   else scrollTo(0,0);
 }
 addEventListener("hashchange",()=>{editing=null;render()});
