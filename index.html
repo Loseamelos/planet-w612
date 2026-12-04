@@ -600,7 +600,7 @@ const sameN=(x,n)=>{const r=kk(x),k=kk(n);return r.length>1&&!!k&&(k===r||k.star
 const same=(x,c)=>sameN(x,c.name)||(c.native&&sameN(x,c.native))||L(c.altNames).some(a=>sameN(x,a.name)||(a.native&&sameN(x,a.native)))||L(c.alias).includes(kk(x));
 const names=s=>String(s||"").split(/[,、]/).map(t=>t.trim()).filter(Boolean);
 const media=c=>{const s=c.img||c.thumb;return s?`<img src="${esc(s)}" alt="${esc(c.name)}" loading="lazy">`:esc(c.emoji||"🙂")};
-const mediaT=c=>{const s=c.thumb||c.img;return s?`<img src="${esc(s)}" alt="${esc(c.name)}" loading="lazy">`:esc(c.emoji||"🙂")};
+const mediaT=c=>{const s=c.thumb;return s?`<img src="${esc(s)}" alt="${esc(c.name)}" loading="lazy">`:esc(c.emoji||"🙂")};
 function toast(m){const t=$("toast");t.textContent=m;t.style.display="block";clearTimeout(toast.t);toast.t=setTimeout(()=>t.style.display="none",4000)}
 function route(){
   const h=location.hash.slice(1);
