@@ -695,10 +695,11 @@ dialog.cropd::backdrop{background:rgba(10,8,25,.62)}
 .cropd #cr-info{text-align:center;margin:0}
 
 /* 시나리오 목록: 영화 필름 */
-.sfsw{display:flex;gap:8px;flex-wrap:wrap;margin:2px 0 20px}
-.sfsw button{border:1px solid var(--line);background:var(--panel);color:var(--ink);font:inherit;font-size:13px;font-weight:700;padding:8px 18px;border-radius:999px;cursor:pointer}
-.sfsw button[aria-pressed="true"]{background:var(--accent);border-color:transparent;color:var(--on-accent,#fff)}
-.sfsw button span{opacity:.75;font-weight:500;margin-left:4px}
+.sfsw{display:flex;gap:30px;flex-wrap:wrap;border-bottom:1px solid var(--line);margin:4px 0 0}
+.sfsw button{position:relative;background:none;border:0;padding:4px 0 13px;cursor:pointer;font-family:"YUniverse","Noto Sans KR",system-ui,sans-serif;font-size:23px;font-weight:700;color:var(--muted);opacity:.7}
+.sfsw button span{font-family:"Noto Sans KR",system-ui,sans-serif;font-size:12px;font-weight:500;margin-left:6px;vertical-align:8px}
+.sfsw button[aria-pressed="true"]{color:var(--ink);opacity:1}
+.sfsw button[aria-pressed="true"]::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:3px;border-radius:3px;background:linear-gradient(90deg,var(--accent),#C9B6FF);box-shadow:0 0 10px var(--accent)}
 .sfg{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:30px 22px}
 .sfr{min-width:0}
 .sfs{position:relative;background:#16141c;padding:19px 0;border-radius:3px;box-shadow:0 8px 20px rgba(0,0,0,.28)}
@@ -723,11 +724,14 @@ dialog.cropd::backdrop{background:rgba(10,8,25,.62)}
 
 .sfrp{position:absolute;left:18px;top:28px;z-index:3;padding:5px 11px;border-radius:999px;font-size:12px;font-weight:700;line-height:1;color:#fff;background:linear-gradient(135deg,var(--rc),var(--rc2,var(--rc)));text-shadow:0 1px 2px rgba(0,0,0,.45);box-shadow:0 2px 8px rgba(0,0,0,.4)}
 .sfrp.lt{color:#1c1b22;text-shadow:none}
-.sfrf{display:flex;flex-wrap:wrap;gap:8px;margin:-6px 0 20px}
-.sfrf button{border:1px solid var(--line);background:var(--panel);color:var(--ink);font:inherit;font-size:12.5px;font-weight:700;padding:5px 13px;border-radius:999px;cursor:pointer;display:inline-flex;gap:7px;align-items:center}
-.sfrf button i{width:10px;height:10px;border-radius:50%;background:linear-gradient(135deg,var(--rc),var(--rc2,var(--rc)))}
-.sfrf button span{opacity:.7;font-weight:500}
-.sfrf button[aria-pressed="true"]{background:var(--accent);border-color:transparent;color:var(--on-accent,#fff)}
+.sfrf{display:flex;flex-wrap:wrap;justify-content:flex-end;align-items:center;gap:2px 0;margin:16px 6px 22px}
+.sfrf button{background:none;border:0;padding:4px 0;font:inherit;font-size:13px;color:var(--muted);cursor:pointer;font-weight:500}
+.sfrf button+button{margin-left:6px}
+.sfrf button+button::before{content:"✦";display:inline-block;font-size:8px;margin-right:10px;color:var(--muted);opacity:.55;vertical-align:2px;font-weight:400}
+.sfrf button:hover{color:var(--ink)}
+.sfrf button span{font-size:11px;opacity:.7;margin-left:3px;font-weight:500}
+.sfrf button[aria-pressed="true"]{color:color-mix(in srgb,var(--accent) 78%,var(--ink));font-weight:700}
+@media (max-width:700px){.sfsw{gap:20px}.sfsw button{font-size:19px}}
 /* 정렬 선택: 캡슐 없이 글자만 */
 .seg.srt,.seg2.srt{border:0;background:none;padding:0;gap:0;align-items:center;flex-wrap:nowrap;white-space:nowrap}
 .srt button,.srt button[aria-pressed="true"]{background:none;box-shadow:none;border-radius:0;padding:4px 0;font-size:13px;color:var(--muted);font-weight:500}
@@ -1841,7 +1845,7 @@ function drawScen(el){
   const secL=all.filter(x=>(+x[0].sec===1?1:0)===scSec),rc={};secL.forEach(x=>{if(x[0].rule)rc[x[0].rule]=(rc[x[0].rule]||0)+1});if(scRule&&!rc[scRule])scRule="";
   const list=secL.filter(x=>!scRule||x[0].rule===scRule),rks=Object.keys(rc).sort((a,b)=>rc[b]-rc[a]);
   el.innerHTML=`<div class="sfsw"><button type="button" data-v="0" aria-pressed="${scSec===0}">세팅 시나리오<span>${n0}</span></button><button type="button" data-v="1" aria-pressed="${scSec===1}">비세팅 시나리오<span>${n1}</span></button></div>
-    ${rks.length?`<div class="sfrf"><button type="button" data-r="" aria-pressed="${!scRule}">전체</button>${rks.map(r=>`<button type="button" style="${rcv(r)}" data-r="${esc(r)}" aria-pressed="${scRule===r}"><i></i>${esc(r)}<span>${rc[r]}</span></button>`).join("")}</div>`:""}
+    ${rks.length?`<div class="sfrf"><button type="button" data-r="" aria-pressed="${!scRule}">전체</button>${rks.map(r=>`<button type="button" style="${rcv(r)}" data-r="${esc(r)}" aria-pressed="${scRule===r}">${esc(r)}<span>${rc[r]}</span></button>`).join("")}</div>`:""}
     ${canEdit?`<p><button class="btn" id="scnew" type="button">＋ 시나리오 추가</button></p>`:""}
     ${list.length?`<div class="sfg">${list.map(([o,i],n)=>`<div class="sfr"><div class="sfs">${scCover(o)}${scRp(o)}<span class="sfn">▷ ${String(n+1).padStart(2,"0")}A</span>${canEdit?`<button class="sfed" type="button" data-si="${i}">✎ 편집</button>`:""}</div><div class="sfp"><div class="sft">${esc(o.t)}</div>${o.w?`<div class="sfw">${esc(o.w)}</div>`:""}${L(o.kw).length?`<div class="sfk">${L(o.kw).map(esc).join("<i>·</i>")}</div>`:""}${+o.min?`<div class="sfrt">RUNNING TIME ${scTm(o.min)}</div>`:""}</div></div>`).join("")}</div>`:`<p class="sub">등록된 시나리오가 없어요.</p>`}`;
   el.querySelectorAll(".sfsw button").forEach(b=>b.onclick=()=>{scRule="";scSec=+b.dataset.v;try{sessionStorage.setItem("scSec",scSec)}catch(_){}drawScen(el)});
